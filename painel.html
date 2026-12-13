@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA Lattes — O que falta</title>
+<meta name="description" content="Compare seu ORCID com o Lattes e gere os campos dos pendentes. Sem senha.">
+<link rel="canonical" href="https://lattes.extrac.app.br/painel.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="AA Lattes — O que falta no seu Lattes">
+<meta property="og:description" content="Compare seu ORCID com o Lattes e gere os campos dos pendentes. Sem senha.">
+<meta property="og:url" content="https://lattes.extrac.app.br/painel.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#114b3a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <div class="kicker">AA Lattes · Modo C</div>
+  <h1>O que falta no seu Lattes</h1>
+  <p class="sub">Compara o ORCID com o que você já tem no Lattes e gera os campos dos pendentes. Nunca pedimos sua senha.</p>
+</header>
+<nav class="tabs">
+  <a class="tab" href="index.html">Colar DOI</a>
+  <a class="tab active" href="painel.html">O que falta</a>
+</nav>
+<main class="content">
+  <section class="card">
+    <label class="lbl" for="orcid">Seu ORCID iD</label>
+    <input id="orcid" placeholder="0000-0000-0000-000X" autocomplete="off">
+    <label class="lbl" for="lattesDois" style="margin-top:14px">DOIs que já estão no Lattes (opcional, um por linha)</label>
+    <textarea id="lattesDois" rows="3" placeholder="10.1038/nature14539"></textarea>
+    <button id="comparar" class="btn" type="button">Comparar</button>
+    <div id="msg" class="msg" role="status"></div>
+  </section>
+
+  <section id="resultado" class="resultado" hidden>
+    <div class="reshead"><span id="resumo"></span></div>
+    <button id="gerarTodos" class="btn ghost" type="button">Gerar campos dos pendentes</button>
+    <div id="lista" class="lista"></div>
+    <p class="tiny">🔒 Nada é salvo. Você revisa e cola no Lattes.</p>
+  </section>
+</main>
+<script type="module" src="painel.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+extension/
+node_modules/
+.git/
+.gitignore
+.assetsignore
+wrangler.toml
+package.json
+netlify.toml

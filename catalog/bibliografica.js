@@ -1,0 +1,103 @@
+export const bibliografica = [
+  {
+    id: "artigo-periodico",
+    secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
+    nome: "Artigo em peri\u00f3dico",
+    fonte: "auto",
+    campos: [
+      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "periodico", label: "Peri\u00f3dico", tipo: "texto" },
+      { key: "issn", label: "ISSN", tipo: "texto" },
+      { key: "ano", label: "Ano", tipo: "ano" },
+      { key: "volume", label: "Volume", tipo: "texto" },
+      { key: "fasciculo", label: "Fasc\u00edculo", tipo: "texto" },
+      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" },
+      { key: "doi", label: "DOI", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] }
+    ],
+    copiar: ["titulo", "autores", "periodico", "issn", "ano", "volume", "fasciculo", "paginas", "doi", "idioma"]
+  },
+  {
+    id: "livro",
+    secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
+    nome: "Livro",
+    fonte: "auto",
+    campos: [
+      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "editora", label: "Editora", tipo: "texto" },
+      { key: "ano", label: "Ano", tipo: "ano" },
+      { key: "isbn", label: "ISBN", tipo: "texto" },
+      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" },
+      { key: "doi", label: "DOI", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] }
+    ],
+    copiar: ["titulo", "autores", "editora", "ano", "isbn", "paginas", "doi", "idioma"]
+  },
+  {
+    id: "capitulo",
+    secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
+    nome: "Cap\u00edtulo de livro",
+    fonte: "auto",
+    campos: [
+      { key: "titulo", label: "T\u00edtulo do cap\u00edtulo", tipo: "texto", obrigatorio: true },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "livro", label: "Livro", tipo: "texto" },
+      { key: "editora", label: "Editora", tipo: "texto" },
+      { key: "ano", label: "Ano", tipo: "ano" },
+      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" },
+      { key: "isbn", label: "ISBN", tipo: "texto" },
+      { key: "doi", label: "DOI", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] }
+    ],
+    copiar: ["titulo", "autores", "livro", "editora", "ano", "paginas", "isbn", "doi", "idioma"]
+  },
+  {
+    id: "trabalho-anais",
+    secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
+    nome: "Trabalho em anais de evento",
+    fonte: "auto",
+    campos: [
+      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "evento", label: "Evento / Anais", tipo: "texto" },
+      { key: "ano", label: "Ano", tipo: "ano" },
+      { key: "local", label: "Local", tipo: "texto" },
+      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" },
+      { key: "doi", label: "DOI", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] }
+    ],
+    copiar: ["titulo", "autores", "evento", "ano", "local", "paginas", "doi", "idioma"]
+  },
+  {
+    id: "resumo-anais",
+    secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
+    nome: "Resumo em anais de evento",
+    fonte: "guiado",
+    campos: [
+      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "evento", label: "Evento / Anais", tipo: "texto" },
+      { key: "ano", label: "Ano", tipo: "ano" },
+      { key: "local", label: "Local", tipo: "texto" },
+      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" }
+    ],
+    copiar: ["titulo", "autores", "evento", "ano", "local", "paginas"]
+  },
+  {
+    id: "texto-jornal",
+    secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
+    nome: "Texto em jornal ou revista",
+    fonte: "guiado",
+    campos: [
+      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "veiculo", label: "Jornal / Revista", tipo: "texto" },
+      { key: "data", label: "Data", tipo: "texto" },
+      { key: "local", label: "Local", tipo: "texto" },
+      { key: "pagina", label: "P\u00e1gina", tipo: "texto" }
+    ],
+    copiar: ["titulo", "autores", "veiculo", "data", "local", "pagina"]
+  }
+];

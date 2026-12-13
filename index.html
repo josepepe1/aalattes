@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA Lattes — DOI para campos do Lattes</title>
+<meta name="description" content="Cole um DOI, link ou BibTeX e receba os campos prontos para colar no Lattes. Nunca pedimos sua senha.">
+<link rel="canonical" href="https://lattes.extrac.app.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="AA Lattes — Cole o DOI, revise, salve.">
+<meta property="og:description" content="Transforma DOI, link ou BibTeX em campos prontos para colar no Lattes. Sem senha.">
+<meta property="og:url" content="https://lattes.extrac.app.br/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#114b3a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <div class="kicker">AA Lattes · MVP</div>
+  <h1>Cole o DOI, revise, salve.</h1>
+  <p class="sub">Transforma DOI, link ou BibTeX em campos prontos para colar no Lattes. Nunca pedimos sua senha.</p>
+</header>
+<nav class="tabs">
+  <a class="tab active" href="index.html">Colar DOI</a>
+  <a class="tab" href="painel.html">O que falta</a>
+</nav>
+<main class="content">
+  <section class="card">
+    <label class="lbl" for="entrada">Cole o DOI, o link ou o BibTeX</label>
+    <textarea id="entrada" rows="4" placeholder="10.1038/nature14539  ou  @article{chave, title={...}, ...}"></textarea>
+    <div class="row">
+      <label class="lbl" for="tipo">Ou escolha o tipo de produção</label>
+      <select id="tipo"><option value="">Detectar automaticamente</option></select>
+    </div>
+    <button id="gerar" class="btn" type="button">Gerar campos</button>
+    <div id="msg" class="msg" role="status"></div>
+  </section>
+
+  <section id="resultado" class="resultado" hidden>
+    <div class="reshead">
+      <span id="tipoNome"></span>
+      <span id="fonte" class="chip"></span>
+    </div>
+    <div id="form" class="form"></div>
+    <div class="actions">
+      <button id="copiarTudo" class="btn" type="button">Copiar tudo</button>
+      <button id="limpar" class="btn ghost" type="button">Limpar</button>
+    </div>
+    <p class="tiny">🔒 Nunca pedimos sua senha. Nada é salvo sem você copiar.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

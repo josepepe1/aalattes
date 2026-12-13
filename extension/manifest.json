@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AA Lattes",
+  "version": "0.1.0",
+  "description": "Transforma DOI ou BibTeX em campos prontos e preenche o formul\u00e1rio do Lattes na sua sess\u00e3o. Nunca pedimos sua senha.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://api.crossref.org/*",
+    "https://api.datacite.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AA Lattes"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lattes.cnpq.br/*",
+        "https://buscatextual.cnpq.br/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

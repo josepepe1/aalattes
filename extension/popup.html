@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA Lattes</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="band">
+  <div class="kicker">AA Lattes</div>
+  <p class="sub">Cole o DOI ou o BibTeX, revise e preencha.</p>
+</header>
+<main class="content">
+  <label class="lbl" for="entrada">DOI, link ou BibTeX</label>
+  <textarea id="entrada" rows="3" placeholder="10.1038/nature14539 ou @article{...}"></textarea>
+  <button id="gerar" class="btn" type="button">Gerar campos</button>
+  <div id="msg" class="msg" role="status"></div>
+
+  <section id="resultado" hidden>
+    <div class="reshead"><span id="tipoNome"></span><span id="fonte" class="chip"></span></div>
+    <div id="form" class="form"></div>
+    <button id="copiarTudo" class="btn ghost" type="button">Copiar tudo</button>
+    <button id="preencher" class="btn" type="button">Preencher página do Lattes</button>
+    <p class="tiny">🔒 Nunca pedimos sua senha. Você revisa e salva.</p>
+  </section>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
