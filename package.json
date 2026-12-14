@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 8000",
-    "deploy": "npx wrangler deploy"
+    "deploy": "npx wrangler deploy",
+    "sync-ext": "node scripts/sync-extension.mjs",
+    "sync-ext:check": "node scripts/sync-extension.mjs --check"
   }
 }

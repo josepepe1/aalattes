@@ -18,6 +18,9 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Verificar sync extensao
+        run: node scripts/sync-extension.mjs --check
+
       - name: Auth check (whoami)
         run: npx --yes wrangler@4 whoami
 
