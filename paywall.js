@@ -1,9 +1,7 @@
 export const PIX_CONFIG = {
   preco: 10.0,
   trialLimit: 3,
-  chave: "pepearmando00@gmail.com",
-  nome: "JOSE ARMANDO ESPINOSA MARTINEZ",
-  cidade: "BRASIL"
+  apiBase: "https://lattes-api.extrac.app.br"
 };
 
 const KEY_USES = "aalattes_demo_uses";
@@ -31,52 +29,13 @@ export function consume() {
   renderBar();
 }
 
-function tlv(id, val) {
-  return id + String(val.length).padStart(2, "0") + val;
+function unlock() {
+  try { localStorage.setItem(KEY_UNLOCK, "1"); } catch (e) {}
+  renderBar();
 }
 
-function crc16(str) {
-  let crc = 0xffff;
-  for (let i = 0; i < str.length; i++) {
-    crc ^= str.charCodeAt(i) << 8;
-    for (let j = 0; j < 8; j++) {
-      crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-      crc &= 0xffff;
-    }
-  }
-  return crc.toString(16).toUpperCase().padStart(4, "0");
-}
-
-function sanitize(s, max) {
-  return String(s || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toUpperCase()
-    .replace(/[^A-Z0-9 ]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, max);
-}
-
-export function buildPixCode() {
-  const chave = String(PIX_CONFIG.chave || "").trim();
-  if (!chave || chave.indexOf("SUA_CHAVE") === 0) return "";
-  const gui = tlv("00", "br.gov.bcb.pix") + tlv("01", chave);
-  const valor = Number(PIX_CONFIG.preco).toFixed(2);
-  const nome = sanitize(PIX_CONFIG.nome, 25) || "AA LATTES";
-  const cidade = sanitize(PIX_CONFIG.cidade, 15) || "BRASIL";
-  const payload =
-    tlv("00", "01") +
-    tlv("26", gui) +
-    tlv("52", "0000") +
-    tlv("53", "986") +
-    tlv("54", valor) +
-    tlv("58", "BR") +
-    tlv("59", nome) +
-    tlv("60", cidade) +
-    tlv("62", tlv("05", "***")) +
-    "6304";
-  return payload + crc16(payload);
+function precoStr() {
+  return Number(PIX_CONFIG.preco).toFixed(2).replace(".", ",");
 }
 
 export function renderBar() {
@@ -88,61 +47,148 @@ export function renderBar() {
     return;
   }
   const r = remaining();
-  const preco = Number(PIX_CONFIG.preco).toFixed(2).replace(".", ",");
   el.className = "demo-bar" + (r === 0 ? " warn" : "");
   el.innerHTML =
     "Demo gr\u00e1tis: <b>" + r + " de " + PIX_CONFIG.trialLimit + "</b> usos." +
     (r === 0
-      ? ' <button id="demo-pay" class="link-btn" type="button">Pagar R$ ' + preco + " via Pix</button>"
+      ? ' <button id="demo-pay" class="link-btn" type="button">Pagar R$ ' + precoStr() + " via Pix</button>"
       : "");
   const b = el.querySelector("#demo-pay");
   if (b) b.addEventListener("click", openPaywall);
 }
 
+async function apiCreate() {
+  const res = await fetch(PIX_CONFIG.apiBase + "/api/pix/charge", { method: "POST" });
+  const data = await res.json();
+  if (!res.ok || !data.charge) {
+    throw new Error((data && data.error) || "Falha ao gerar cobran\u00e7a Pix");
+  }
+  return data.charge;
+}
+
+async function apiStatus(id) {
+  const res = await fetch(PIX_CONFIG.apiBase + "/api/pix/charge/" + encodeURIComponent(id));
+  const data = await res.json();
+  if (!res.ok || !data.charge) {
+    throw new Error("Falha ao consultar pagamento");
+  }
+  return data.charge;
+}
+
+function showLoading(overlay) {
+  const area = overlay.querySelector("#pix-area");
+  area.innerHTML = '<p class="msg">Gerando cobran\u00e7a Pix\u2026</p>';
+}
+
+function showError(overlay, message) {
+  const area = overlay.querySelector("#pix-area");
+  area.innerHTML =
+    '<p class="msg error">' + message + "</p>" +
+    '<button id="pix-retry" class="btn" type="button">Tentar novamente</button>';
+  const b = area.querySelector("#pix-retry");
+  if (b) b.addEventListener("click", () => start(overlay));
+}
+
+let pollTimer = null;
+function stopPoll() {
+  if (pollTimer) {
+    clearInterval(pollTimer);
+    pollTimer = null;
+  }
+}
+
+function showCharge(overlay, charge) {
+  const area = overlay.querySelector("#pix-area");
+  const qr = charge.qrCode
+    ? '<img class="pix-qr" src="' + charge.qrCode + '" alt="QR Code Pix">'
+    : "";
+  area.innerHTML =
+    qr +
+    '<label class="lbl" for="pix-code">Pix copia e cola</label>' +
+    '<textarea id="pix-code" readonly rows="4">' + (charge.copyPaste || "") + "</textarea>" +
+    '<button id="pix-copy" class="btn" type="button">Copiar c\u00f3digo Pix</button>' +
+    '<div id="pix-status" class="msg">Aguardando o pagamento\u2026 (verifica automaticamente)</div>' +
+    '<button id="pix-check" class="btn ghost" type="button">J\u00e1 paguei \u2014 verificar agora</button>';
+
+  const copyBtn = area.querySelector("#pix-copy");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(charge.copyPaste || "");
+    } catch (e) {
+      const ta = area.querySelector("#pix-code");
+      ta.select();
+      document.execCommand("copy");
+    }
+    copyBtn.textContent = "Copiado!";
+    setTimeout(() => { copyBtn.textContent = "Copiar c\u00f3digo Pix"; }, 1200);
+  });
+
+  const statusEl = area.querySelector("#pix-status");
+  const check = async () => {
+    try {
+      const st = await apiStatus(charge.id);
+      if (st.status === "paid") {
+        stopPoll();
+        statusEl.className = "msg ok";
+        statusEl.textContent = "\u2705 Pagamento confirmado! Uso liberado.";
+        unlock();
+        setTimeout(() => { overlay.remove(); }, 1200);
+        return;
+      }
+      if (st.status === "expired") {
+        stopPoll();
+        statusEl.className = "msg warn";
+        statusEl.textContent = "Cobran\u00e7a expirada. Gere um novo Pix.";
+        const again = document.createElement("button");
+        again.type = "button";
+        again.className = "btn";
+        again.textContent = "Gerar novo Pix";
+        again.addEventListener("click", () => start(overlay));
+        area.appendChild(again);
+      }
+    } catch (e) {
+      statusEl.textContent = "N\u00e3o foi poss\u00edvel verificar agora; tentando de novo\u2026";
+    }
+  };
+  area.querySelector("#pix-check").addEventListener("click", check);
+  stopPoll();
+  pollTimer = setInterval(check, 4000);
+}
+
+async function start(overlay) {
+  stopPoll();
+  showLoading(overlay);
+  try {
+    const charge = await apiCreate();
+    showCharge(overlay, charge);
+  } catch (e) {
+    showError(overlay, "N\u00e3o foi poss\u00edvel gerar o Pix agora. Tente novamente em instantes.");
+  }
+}
+
 export function openPaywall() {
   if (document.getElementById("paywall")) return;
-  const code = buildPixCode();
-  const preco = Number(PIX_CONFIG.preco).toFixed(2).replace(".", ",");
   const overlay = document.createElement("div");
   overlay.id = "paywall";
   overlay.className = "overlay";
   overlay.innerHTML =
     '<div class="modal">' +
     "<h2>Demo conclu\u00eddo</h2>" +
-    "<p>Voc\u00ea usou os " + PIX_CONFIG.trialLimit + " usos gr\u00e1tis. Para continuar, pague <b>R$ " + preco + "</b> via Pix (pagamento \u00fanico, sem mensalidade).</p>" +
-    (code
-      ? '<label class="lbl" for="pix-code">Pix copia e cola</label>' +
-        '<textarea id="pix-code" readonly rows="4">' + code + "</textarea>" +
-        '<button id="pix-copy" class="btn" type="button">Copiar c\u00f3digo Pix</button>'
-      : '<p class="msg error">Configure a chave Pix em paywall.js.</p>') +
-    '<div class="pix-key">Chave Pix: <b>' + String(PIX_CONFIG.chave || "") + "</b></div>" +
-    '<button id="pix-paid" class="btn ghost" type="button">J\u00e1 paguei \u2014 liberar</button>' +
+    "<p>Voc\u00ea usou os " + PIX_CONFIG.trialLimit + " usos gr\u00e1tis. Para continuar, pague <b>R$ " + precoStr() + "</b> via Pix (pagamento \u00fanico, sem mensalidade).</p>" +
+    '<div id="pix-area"></div>' +
     '<button id="pix-close" class="btn ghost" type="button">Fechar</button>' +
-    '<p class="tiny">O c\u00f3digo \u00e9 gerado no seu navegador. N\u00e3o processamos nem armazenamos o pagamento.</p>' +
+    '<p class="tiny">Pagamento processado pelo provedor Ef\u00ed (Pix). O status \u00e9 confirmado no servidor; n\u00e3o armazenamos dados do pagador.</p>' +
     "</div>";
   document.body.appendChild(overlay);
-
-  const copyBtn = overlay.querySelector("#pix-copy");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(code);
-      } catch (e) {
-        const ta = overlay.querySelector("#pix-code");
-        ta.select();
-        document.execCommand("copy");
-      }
-      copyBtn.textContent = "Copiado!";
-      setTimeout(() => { copyBtn.textContent = "Copiar c\u00f3digo Pix"; }, 1200);
-    });
-  }
-  overlay.querySelector("#pix-paid").addEventListener("click", () => {
-    try { localStorage.setItem(KEY_UNLOCK, "1"); } catch (e) {}
+  overlay.querySelector("#pix-close").addEventListener("click", () => {
+    stopPoll();
     overlay.remove();
-    renderBar();
   });
-  overlay.querySelector("#pix-close").addEventListener("click", () => overlay.remove());
   overlay.addEventListener("click", (e) => {
-    if (e.target === overlay) overlay.remove();
+    if (e.target === overlay) {
+      stopPoll();
+      overlay.remove();
+    }
   });
+  start(overlay);
 }
