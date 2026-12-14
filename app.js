@@ -6,8 +6,10 @@ import { buildCopyAll } from "./engine/render.js";
 import { extractDoi } from "./sources/crossref.js";
 import { lookupDoi } from "./sources/lookup.js";
 import { looksLikeBibtex, parseBibtex, mapBibtex } from "./sources/bibtex.js";
+import { canGenerate, consume, openPaywall, renderBar } from "./paywall.js";
 
 register(allTypes);
+renderBar();
 
 const els = {
   entrada: document.getElementById("entrada"),
@@ -65,10 +67,15 @@ function show(tipoId, valores, fonte) {
   els.resultado.hidden = false;
   current.tipo = tipo;
   current.form = renderForm(els.form, tipo, valores || {});
+  consume();
 }
 
 els.gerar.addEventListener("click", async () => {
   setMsg("");
+  if (!canGenerate()) {
+    openPaywall();
+    return;
+  }
   const raw = els.entrada.value.trim();
   const tipoManual = els.tipo.value;
 

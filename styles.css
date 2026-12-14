@@ -63,6 +63,15 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--verde3);border-c
 .item-url{font-size:11.5px;color:var(--tx2);margin-top:4px;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
 .priv-titulo{font-size:16px;color:var(--verde);margin:0 0 8px}
 .content a{color:var(--verde2)}
+.demo-bar{font-size:12.5px;margin-top:10px;padding:8px 10px;border-radius:8px;background:#eef7f2;color:var(--verde);border:1px solid #c8d8d0}
+.demo-bar.warn{background:#fff2d6;color:var(--warn);border-color:#e6c98a}
+.demo-bar.ok{background:#e7f5ec;color:#1f7a45;border-color:#a9d9bd}
+.link-btn{background:none;border:0;color:var(--verde2);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.modal{background:#fff;border-radius:12px;max-width:460px;width:100%;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25);max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 8px;font-size:18px;color:var(--verde)}
+.modal p{margin:6px 0}
+.pix-key{font-size:12.5px;color:var(--tx2);margin:8px 0}
 .caminho{background:#eef7f2;border-left:4px solid var(--verde2);border-radius:6px;padding:9px 12px;font-size:12.5px;color:var(--verde);margin:0 0 14px;line-height:1.4}
 .caminho b{color:var(--verde2)}
 .caminho-titulo{font-weight:700;color:var(--verde2);margin-bottom:2px}
