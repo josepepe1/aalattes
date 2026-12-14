@@ -1,26 +1,57 @@
 (function () {
   const KEYWORDS = {
-    titulo: ["título", "titulo"],
-    autores: ["autor", "autores"],
-    periodico: ["periódico", "periodico", "revista"],
+    titulo: ["titulo"],
+    autores: ["autor", "autores", "responsaveis", "responsavel"],
+    periodico: ["periodico", "revista"],
     issn: ["issn"],
     ano: ["ano"],
     volume: ["volume"],
-    fasciculo: ["fascículo", "fasciculo", "número", "numero"],
-    paginas: ["página", "pagina", "páginas", "paginas"],
+    fasciculo: ["fasciculo", "numero"],
+    paginas: ["paginas", "pagina"],
     doi: ["doi"],
     idioma: ["idioma"],
-    editora: ["editora", "instituição", "instituicao"],
+    editora: ["editora", "repositorio"],
     isbn: ["isbn"],
     livro: ["livro"],
     evento: ["evento", "anais", "congresso"],
     local: ["local"],
-    nome: ["nome"],
-    versao: ["versão", "versao"],
+    nome: ["nome do software", "nome do produto", "nome do processo", "nome da marca", "nome da cultivar", "nome do projeto", "nome"],
+    versao: ["versao"],
     plataforma: ["plataforma", "ambiente"],
     disponibilidade: ["disponibilidade"],
-    url: ["url", "endereço", "endereco", "site"],
-    descricao: ["descrição", "descricao"]
+    url: ["url", "endereco", "site"],
+    descricao: ["descricao"],
+    natureza: ["natureza"],
+    finalidade: ["finalidade"],
+    pais: ["pais"],
+    inventores: ["inventor", "inventores"],
+    numero: ["numero do registro", "numero"],
+    dataDeposito: ["data de deposito", "deposito"],
+    dataConcessao: ["data de concessao", "concessao"],
+    titulares: ["titular", "titulares"],
+    coordenador: ["coordenador", "coordenadora"],
+    integrantes: ["integrante", "integrantes", "equipe"],
+    financiador: ["financiador", "financiamento", "bolsa"],
+    inicio: ["inicio"],
+    fim: ["fim", "termino"],
+    situacao: ["situacao"],
+    orientado: ["orientado", "orientanda", "orientando", "orientados"],
+    curso: ["curso"],
+    orientador: ["orientador", "orientadora"],
+    candidato: ["candidato", "candidata"],
+    papel: ["participacao", "funcao"],
+    membros: ["membro", "membros", "banca"],
+    tipo: ["tipo"],
+    instituicao: ["instituicao"],
+    anoInicio: ["ano de inicio", "inicio"],
+    anoFim: ["ano de conclusao", "conclusao"],
+    vinculo: ["vinculo"],
+    funcao: ["funcao"],
+    regime: ["regime"],
+    entidade: ["entidade"],
+    veiculo: ["jornal", "revista", "veiculo"],
+    data: ["data"],
+    pagina: ["pagina"]
   };
 
   let panel = null;
@@ -28,6 +59,8 @@
 
   function norm(s) {
     return String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/\s+/g, " ")
       .trim()
       .toLowerCase();
