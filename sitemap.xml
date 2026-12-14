@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lattes.extrac.app.br/</loc></url>
-  <url><loc>https://lattes.extrac.app.br/painel.html</loc></url>
-  <url><loc>https://lattes.extrac.app.br/guia.html</loc></url>
-  <url><loc>https://lattes.extrac.app.br/privacidade.html</loc></url>
-  <url><loc>https://lattes.extrac.app.br/termos.html</loc></url>
+  <url><loc>https://lattes.extrac.app.br/painel</loc></url>
+  <url><loc>https://lattes.extrac.app.br/guia</loc></url>
+  <url><loc>https://lattes.extrac.app.br/privacidade</loc></url>
+  <url><loc>https://lattes.extrac.app.br/termos</loc></url>
 </urlset>
