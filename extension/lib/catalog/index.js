@@ -8,6 +8,7 @@ import { eventos } from "./eventos.js";
 import { formacao } from "./formacao.js";
 import { atuacao } from "./atuacao.js";
 import { premios } from "./premios.js";
+import { extras } from "./extras.js";
 
 export const allTypes = [
   ...bibliografica,
@@ -19,5 +20,6 @@ export const allTypes = [
   ...eventos,
   ...formacao,
   ...atuacao,
-  ...premios
+  ...premios,
+  ...extras
 ];

@@ -63,5 +63,20 @@ export const caminhos = {
   "vinculo-empregaticio": "Atua\u00e7\u00e3o \u2192 Atua\u00e7\u00e3o profissional",
   "professor-visitante": "Atua\u00e7\u00e3o \u2192 Atua\u00e7\u00e3o profissional",
 
-  "premio-titulo": "Dados gerais \u2192 Pr\u00eamios e t\u00edtulos"
+  "premio-titulo": "Dados gerais \u2192 Pr\u00eamios e t\u00edtulos",
+
+  "artigo-aceito": "Produ\u00e7\u00f5es \u2192 Artigos aceitos para publica\u00e7\u00e3o",
+  "traducao": "Produ\u00e7\u00f5es \u2192 Tradu\u00e7\u00e3o",
+  "prefacio-posfacio": "Produ\u00e7\u00f5es \u2192 Pref\u00e1cio, posf\u00e1cio",
+  "apresentacao-trabalho": "Produ\u00e7\u00f5es \u2192 Apresenta\u00e7\u00e3o de trabalho e palestra",
+  "curso-curta-duracao": "Produ\u00e7\u00f5es \u2192 Curso de curta dura\u00e7\u00e3o ministrado",
+  "material-didatico": "Produ\u00e7\u00f5es \u2192 Desenvolvimento de material did\u00e1tico ou instrucional",
+  "redes-sociais": "Produ\u00e7\u00f5es \u2192 Redes sociais, websites e blogs",
+  "entrevista-midia": "Produ\u00e7\u00f5es \u2192 Entrevistas, mesas redondas, programas e coment\u00e1rios na m\u00eddia",
+  "relatorio-pesquisa": "Produ\u00e7\u00f5es \u2192 Relat\u00f3rio de pesquisa",
+  "demais-trabalhos": "Atalhos (O que voc\u00ea quer registrar) \u2192 Demais trabalhos",
+  "artes-cenicas": "Produ\u00e7\u00f5es \u2192 Artes c\u00eanicas",
+  "musica": "Produ\u00e7\u00f5es \u2192 M\u00fasica",
+  "artes-visuais": "Produ\u00e7\u00f5es \u2192 Artes visuais",
+  "outra-producao-artistica": "Produ\u00e7\u00f5es \u2192 Outra produ\u00e7\u00e3o art\u00edstica/cultural"
 };
