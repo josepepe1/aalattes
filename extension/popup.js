@@ -37,6 +37,133 @@ for (const [secao, tipos] of grupos) {
   els.tipo.appendChild(og);
 }
 
+const EXT_API = "https://lattes-api.extrac.app.br";
+const EXT_KEY_UNLOCK = "aalattes_ext_unlocked";
+const EXT_KEY_USES = "aalattes_ext_uses";
+const EXT_KEY_START = "aalattes_ext_start";
+const EXT_LIMIT = 3;
+const EXT_DAYS = 7;
+
+function extUnlocked() {
+  try { return localStorage.getItem(EXT_KEY_UNLOCK) === "1"; } catch (e) { return false; }
+}
+function extUses() {
+  try { return parseInt(localStorage.getItem(EXT_KEY_USES) || "0", 10) || 0; } catch (e) { return 0; }
+}
+function extStart() {
+  try { return parseInt(localStorage.getItem(EXT_KEY_START) || "0", 10) || 0; } catch (e) { return 0; }
+}
+function extRemaining() {
+  return Math.max(0, EXT_LIMIT - extUses());
+}
+function extExpired() {
+  if (extUnlocked()) return false;
+  const s = extStart();
+  if (!s) return false;
+  return Date.now() - s > EXT_DAYS * 24 * 3600 * 1000;
+}
+function extDaysLeft() {
+  const s = extStart();
+  if (!s) return EXT_DAYS;
+  const ms = EXT_DAYS * 24 * 3600 * 1000 - (Date.now() - s);
+  return Math.max(0, Math.ceil(ms / (24 * 3600 * 1000)));
+}
+function extCanUse() {
+  return extUnlocked() || (!extExpired() && extRemaining() > 0);
+}
+function extConsume() {
+  if (extUnlocked()) return;
+  try {
+    if (!localStorage.getItem(EXT_KEY_START)) localStorage.setItem(EXT_KEY_START, String(Date.now()));
+    localStorage.setItem(EXT_KEY_USES, String(extUses() + 1));
+  } catch (e) {}
+  renderExtDemo();
+}
+function showActivate(show) {
+  const box = document.getElementById("ext-activate");
+  if (box) box.hidden = !show;
+  if (show) {
+    const inp = document.getElementById("ext-code");
+    if (inp) inp.focus();
+  }
+}
+function renderExtDemo() {
+  const el = document.getElementById("ext-demo");
+  if (!el) return;
+  if (extUnlocked()) {
+    el.className = "ext-demo ok";
+    el.textContent = "\u2705 Extens\u00e3o ativada (Pix).";
+    showActivate(false);
+    return;
+  }
+  const expired = extExpired();
+  const r = extRemaining();
+  const blocked = expired || r === 0;
+  el.className = "ext-demo" + (blocked ? " warn" : "");
+  if (!blocked) {
+    el.innerHTML =
+      "Demo: <b>" + r + " de " + EXT_LIMIT + "</b> usos \u00b7 expira em " + extDaysLeft() +
+      " dia(s). <button id='ext-act-toggle' class='link-btn' type='button'>Ativar</button>";
+  } else {
+    el.innerHTML =
+      (expired ? "Demo expirada (" + EXT_DAYS + " dias)." : "Demo: <b>0 de " + EXT_LIMIT + "</b> usos.") +
+      " Pague R$ 10 em lattes.extrac.app.br e ative com o c\u00f3digo. " +
+      "<button id='ext-open-web' class='link-btn' type='button'>Abrir site</button> " +
+      "<button id='ext-act-toggle' class='link-btn' type='button'>Ativar</button>";
+  }
+  const toggle = el.querySelector("#ext-act-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const box = document.getElementById("ext-activate");
+      showActivate(box ? box.hidden : true);
+    });
+  }
+  const openWeb = el.querySelector("#ext-open-web");
+  if (openWeb) {
+    openWeb.addEventListener("click", () => {
+      chrome.tabs.create({ url: "https://lattes.extrac.app.br" });
+    });
+  }
+}
+function initActivation() {
+  const btn = document.getElementById("ext-verify");
+  const inp = document.getElementById("ext-code");
+  const msg = document.getElementById("ext-act-msg");
+  if (!btn || !inp || !msg) return;
+  btn.addEventListener("click", async () => {
+    const code = inp.value.trim();
+    msg.className = "msg";
+    msg.textContent = "";
+    if (!/^[A-Za-z0-9]{6,35}$/.test(code)) {
+      msg.className = "msg error";
+      msg.textContent = "C\u00f3digo inv\u00e1lido.";
+      return;
+    }
+    btn.disabled = true;
+    msg.textContent = "Verificando\u2026";
+    try {
+      const res = await fetch(EXT_API + "/api/pix/charge/" + encodeURIComponent(code));
+      const data = await res.json();
+      if (res.ok && data.charge && data.charge.status === "paid") {
+        try { localStorage.setItem(EXT_KEY_UNLOCK, "1"); } catch (e) {}
+        msg.className = "msg ok";
+        msg.textContent = "Extens\u00e3o ativada!";
+        renderExtDemo();
+      } else {
+        msg.className = "msg error";
+        msg.textContent = "C\u00f3digo n\u00e3o encontrado ou pagamento n\u00e3o confirmado.";
+      }
+    } catch (e) {
+      msg.className = "msg error";
+      msg.textContent = "Falha ao verificar (verifique a conex\u00e3o).";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+renderExtDemo();
+initActivation();
+
 function setMsg(texto, kind) {
   els.msg.textContent = texto || "";
   els.msg.className = "msg" + (kind ? " " + kind : "");
@@ -133,6 +260,7 @@ function show(tipoId, valores, fonte) {
   els.resultado.hidden = false;
   current.tipo = tipo;
   current.form = renderForm(tipo, valores || {});
+  extConsume();
 }
 
 function buildCopyAll(tipo, valores) {
@@ -153,6 +281,11 @@ function showManual(tipoId) {
 
 els.gerar.addEventListener("click", async () => {
   setMsg("");
+  if (!extCanUse()) {
+    setMsg("Demo da extens\u00e3o encerrada. Ative com o c\u00f3digo do Pix.", "warn");
+    showActivate(true);
+    return;
+  }
   const raw = els.entrada.value.trim();
   const tipoManual = els.tipo.value;
   try {

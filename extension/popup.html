@@ -19,6 +19,13 @@
   <p class="hint">Sem DOI? Escolha um tipo (ex.: Software) e clique em Gerar campos.</p>
   <button id="gerar" class="btn" type="button">Gerar campos</button>
   <div id="msg" class="msg" role="status"></div>
+  <div id="ext-demo" class="ext-demo"></div>
+  <div id="ext-activate" class="ext-activate" hidden>
+    <label class="lbl" for="ext-code">C\u00f3digo de ativa\u00e7\u00e3o (do site, ap\u00f3s o Pix)</label>
+    <input id="ext-code" placeholder="AALATTES..." autocomplete="off">
+    <button id="ext-verify" class="btn" type="button">Verificar c\u00f3digo</button>
+    <div id="ext-act-msg" class="msg" role="status"></div>
+  </div>
 
   <section id="resultado" hidden>
     <div class="reshead"><span id="tipoNome"></span><span id="fonte" class="chip"></span></div>

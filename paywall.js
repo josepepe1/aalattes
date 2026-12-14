@@ -8,6 +8,11 @@ export const PIX_CONFIG = {
 const KEY_USES = "aalattes_demo_uses";
 const KEY_UNLOCK = "aalattes_unlocked";
 const KEY_START = "aalattes_demo_start";
+const KEY_CODE = "aalattes_code";
+
+function activationCode() {
+  try { return localStorage.getItem(KEY_CODE) || ""; } catch (e) { return ""; }
+}
 
 function startTs() {
   try { return parseInt(localStorage.getItem(KEY_START) || "0", 10) || 0; } catch (e) { return 0; }
@@ -56,8 +61,11 @@ export function consume() {
   renderBar();
 }
 
-function unlock() {
-  try { localStorage.setItem(KEY_UNLOCK, "1"); } catch (e) {}
+function unlock(code) {
+  try {
+    localStorage.setItem(KEY_UNLOCK, "1");
+    if (code) localStorage.setItem(KEY_CODE, code);
+  } catch (e) {}
   renderBar();
 }
 
@@ -70,7 +78,8 @@ export function renderBar() {
   if (!el) return;
   if (isUnlocked()) {
     el.className = "demo-bar ok";
-    el.textContent = "\u2705 Uso liberado (Pix). Obrigado!";
+    const code = activationCode();
+    el.innerHTML = "\u2705 Uso liberado (Pix)." + (code ? " C\u00f3digo da extens\u00e3o: <b>" + code + "</b>" : "");
     return;
   }
   const r = remaining();
@@ -169,10 +178,23 @@ function showCharge(overlay, charge) {
       const st = await apiStatus(charge.id);
       if (st.status === "paid") {
         stopPoll();
+        unlock(charge.id);
         statusEl.className = "msg ok";
         statusEl.textContent = "\u2705 Pagamento confirmado! Uso liberado.";
-        unlock();
-        setTimeout(() => { overlay.remove(); }, 1200);
+        const codeBox = document.createElement("div");
+        codeBox.className = "pix-key";
+        codeBox.innerHTML = "Para ativar a <b>extens\u00e3o</b>, use o c\u00f3digo:<br><b>" + charge.id + "</b>";
+        const copyCode = document.createElement("button");
+        copyCode.type = "button";
+        copyCode.className = "btn ghost";
+        copyCode.textContent = "Copiar c\u00f3digo da extens\u00e3o";
+        copyCode.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(charge.id); } catch (e) {}
+          copyCode.textContent = "Copiado!";
+          setTimeout(() => { copyCode.textContent = "Copiar c\u00f3digo da extens\u00e3o"; }, 1200);
+        });
+        area.appendChild(codeBox);
+        area.appendChild(copyCode);
         return;
       }
       if (st.status === "expired") {
