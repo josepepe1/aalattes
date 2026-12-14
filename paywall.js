@@ -135,6 +135,10 @@ function stopPoll() {
 
 function showCharge(overlay, charge) {
   const area = overlay.querySelector("#pix-area");
+  const precoEl = overlay.querySelector("#paywall-preco");
+  if (precoEl && charge.amountCents) {
+    precoEl.textContent = "R$ " + (charge.amountCents / 100).toFixed(2).replace(".", ",");
+  }
   const qr = charge.qrCode
     ? '<img class="pix-qr" src="' + charge.qrCode + '" alt="QR Code Pix">'
     : "";
@@ -213,7 +217,7 @@ export function openPaywall() {
   overlay.innerHTML =
     '<div class="modal">' +
     "<h2>Demo encerrado</h2>" +
-    "<p>" + motivo + " Para continuar, pague <b>R$ " + precoStr() + "</b> via Pix (pagamento \u00fanico, sem mensalidade).</p>" +
+    "<p>" + motivo + " Para continuar, pague <b id=\"paywall-preco\">R$ " + precoStr() + "</b> via Pix (pagamento \u00fanico, sem mensalidade).</p>" +
     '<div id="pix-area"></div>' +
     '<button id="pix-close" class="btn ghost" type="button">Fechar</button>' +
     '<p class="tiny">Pagamento processado pelo provedor Ef\u00ed (Pix). O status \u00e9 confirmado no servidor; n\u00e3o armazenamos dados do pagador.</p>' +
