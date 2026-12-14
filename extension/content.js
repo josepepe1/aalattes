@@ -91,7 +91,23 @@
     data: ["data"],
     pagina: ["pagina"],
     meioDivulgacao: ["meio de divulgacao", "divulgacao"],
-    instituicaoPromotora: ["instituicao promotora", "promotora"]
+    instituicaoPromotora: ["instituicao promotora", "promotora"],
+    categoria: ["categoria"],
+    numeroPct: ["numero do deposito pct", "pct"],
+    potencialInovacao: ["potencial de inovacao", "potencial"],
+    depositantesPessoas: ["depositante/titular pessoas", "depositantes pessoas", "pessoas"],
+    depositantesInstituicoes: ["depositante/titular instituicoes", "depositantes instituicoes", "instituicoes"],
+    resumo: ["resumo"],
+    financiadoras: ["instituicao(oes) financiadora", "instituicoes financiadoras", "financiadora"],
+    palavrasChave: ["palavras-chave", "palavra-chave"],
+    tipoVinculo: ["tipo do vinculo", "tipo de vinculo"],
+    vinculoEmpregaticio: ["possui vinculo empregaticio", "vinculo empregaticio"],
+    enquadramento: ["enquadramento funcional", "enquadramento"],
+    dedicacaoExclusiva: ["dedicacao exclusiva"],
+    inicioMes: ["inicio (mes)", "inicio mes", "mes"],
+    inicioAno: ["inicio (ano)", "inicio ano", "ano"],
+    atualAnterior: ["atual", "anterior"],
+    outrasInformacoes: ["outras informacoes"]
   };
 
   let panel = null;

@@ -14,7 +14,7 @@ export const caminhos = {
   "assessoria": "Produ\u00e7\u00f5es \u2192 Assessoria e consultoria",
   "extensao-tecnologica": "Produ\u00e7\u00f5es \u2192 Extens\u00e3o tecnol\u00f3gica",
 
-  "patente": "Patentes e Registros \u2192 Patente",
+  "patente": "Patentes e Registros \u2192 Patente \u2192 Incluir novo item (Institui\u00e7\u00e3o onde foi depositada + N\u00famero do registro)",
   "registro-software": "Patentes e Registros \u2192 Programa de Computador Registrado",
   "marca": "Patentes e Registros \u2192 Marca registrada",
   "desenho-industrial": "Patentes e Registros \u2192 Desenho industrial registrado",

@@ -5,15 +5,25 @@ export const patentes = [
     nome: "Patente",
     fonte: "guiado",
     campos: [
-      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
-      { key: "inventores", label: "Inventores", tipo: "texto" },
-      { key: "numero", label: "N\u00famero", tipo: "texto" },
-      { key: "dataDeposito", label: "Data de dep\u00f3sito", tipo: "texto" },
-      { key: "dataConcessao", label: "Data de concess\u00e3o", tipo: "texto" },
-      { key: "pais", label: "Pa\u00eds", tipo: "texto" },
-      { key: "instituicao", label: "Titular / Institui\u00e7\u00e3o", tipo: "texto" }
+      { key: "categoria", label: "Categoria", tipo: "select", opcoes: ["Produto", "Processo", "Produto e Processo", "Outra"] },
+      { key: "numero", label: "Número do registro", tipo: "texto", obrigatorio: true },
+      { key: "instituicao", label: "Instituição onde foi depositada", tipo: "texto" },
+      { key: "pais", label: "País", tipo: "texto" },
+      { key: "natureza", label: "Natureza", tipo: "select", opcoes: ["Patente de Invenção", "Patente de Modelo de Utilidade"] },
+      { key: "titulo", label: "Título", tipo: "texto", obrigatorio: true },
+      { key: "numeroPct", label: "Número do depósito PCT (caso exista)", tipo: "texto" },
+      { key: "situacao", label: "Situação do Depósito/Patente (descrição/data)", tipo: "area" },
+      { key: "potencialInovacao", label: "Possui potencial de inovação?", tipo: "select", opcoes: ["Sim", "Não"] },
+      { key: "depositantesPessoas", label: "Depositante/Titular (Pessoas)", tipo: "texto" },
+      { key: "depositantesInstituicoes", label: "Depositante/Titular (Instituições)", tipo: "texto" },
+      { key: "inventores", label: "Nome dos inventores", tipo: "texto" },
+      { key: "resumo", label: "Resumo", tipo: "area" },
+      { key: "url", label: "Home page (URL)", tipo: "texto" },
+      { key: "finalidade", label: "Finalidade", tipo: "area" },
+      { key: "financiadoras", label: "Instituição(ões) financiadora(s)", tipo: "texto" },
+      { key: "palavrasChave", label: "Palavras-chave", tipo: "texto" }
     ],
-    copiar: ["titulo", "inventores", "numero", "dataDeposito", "dataConcessao", "pais", "instituicao"]
+    copiar: ["categoria", "numero", "instituicao", "pais", "natureza", "titulo", "numeroPct", "situacao", "potencialInovacao", "depositantesPessoas", "depositantesInstituicoes", "inventores", "resumo", "url", "finalidade", "financiadoras", "palavrasChave"]
   },
   {
     id: "registro-software",
