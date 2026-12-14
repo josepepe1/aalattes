@@ -27,25 +27,25 @@ export const caminhos = {
   "projeto-ensino": "Projetos \u2192 Projeto de ensino",
   "projeto-inovacao": "Projetos \u2192 Projeto de inova\u00e7\u00e3o",
 
-  "supervisao-posdoc": "Orienta\u00e7\u00f5es \u2192 Supervis\u00e3o de p\u00f3s-doutorado",
-  "orientacao-doutorado": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de doutorado",
-  "orientacao-mestrado": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de mestrado",
-  "orientacao-mestrado-prof": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de mestrado profissional",
-  "orientacao-especializacao": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de especializa\u00e7\u00e3o",
-  "orientacao-graduacao": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de gradua\u00e7\u00e3o / TCC",
-  "orientacao-ic": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de inicia\u00e7\u00e3o cient\u00edfica",
-  "orientacao-outra": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es de outra natureza",
+  "supervisao-posdoc": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Supervis\u00e3o de p\u00f3s-doutorado",
+  "orientacao-doutorado": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Tese de doutorado",
+  "orientacao-mestrado": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Disserta\u00e7\u00e3o de mestrado",
+  "orientacao-mestrado-prof": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Mestrado profissional",
+  "orientacao-especializacao": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Monografia de especializa\u00e7\u00e3o",
+  "orientacao-graduacao": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Trabalho de conclus\u00e3o de curso de gradua\u00e7\u00e3o",
+  "orientacao-ic": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Inicia\u00e7\u00e3o Cient\u00edfica",
+  "orientacao-outra": "Orienta\u00e7\u00f5es \u2192 Orienta\u00e7\u00f5es conclu\u00eddas (ou em andamento) \u2192 Orienta\u00e7\u00e3o de outra natureza",
 
-  "banca-doutorado": "Bancas \u2192 Participa\u00e7\u00e3o em banca de doutorado",
-  "banca-mestrado": "Bancas \u2192 Participa\u00e7\u00e3o em banca de mestrado",
-  "banca-graduacao": "Bancas \u2192 Participa\u00e7\u00e3o em banca de gradua\u00e7\u00e3o",
-  "banca-especializacao": "Bancas \u2192 Participa\u00e7\u00e3o em banca de especializa\u00e7\u00e3o",
-  "banca-titular": "Bancas \u2192 Participa\u00e7\u00e3o em banca de professor titular",
-  "banca-livre-docencia": "Bancas \u2192 Participa\u00e7\u00e3o em banca de livre doc\u00eancia",
-  "banca-concurso": "Bancas \u2192 Participa\u00e7\u00e3o em banca de concurso p\u00fablico",
+  "banca-doutorado": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de trabalhos de conclus\u00e3o \u2192 Doutorado",
+  "banca-mestrado": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de trabalhos de conclus\u00e3o \u2192 Mestrado",
+  "banca-graduacao": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de trabalhos de conclus\u00e3o \u2192 Gradua\u00e7\u00e3o",
+  "banca-especializacao": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de trabalhos de conclus\u00e3o \u2192 Especializa\u00e7\u00e3o",
+  "banca-titular": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de comiss\u00f5es julgadoras \u2192 Professor titular",
+  "banca-livre-docencia": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de comiss\u00f5es julgadoras \u2192 Livre doc\u00eancia",
+  "banca-concurso": "Bancas \u2192 Participa\u00e7\u00e3o em bancas de comiss\u00f5es julgadoras \u2192 Concurso p\u00fablico",
 
   "participacao-evento": "Eventos \u2192 Participa\u00e7\u00e3o em eventos, congressos, exposi\u00e7\u00f5es e feiras",
-  "organizacao-evento": "Eventos \u2192 Organiza\u00e7\u00e3o de eventos, congressos, exposi\u00e7\u00f5es e feiras",
+  "organizacao-evento": "Eventos \u2192 Organiza\u00e7\u00e3o de eventos, congressos, exposi\u00e7\u00f5es, feiras e olimp\u00edadas",
 
   "formacao-graduacao": "Forma\u00e7\u00e3o \u2192 Forma\u00e7\u00e3o acad\u00eamica/titula\u00e7\u00e3o (N\u00edvel: Gradua\u00e7\u00e3o)",
   "formacao-especializacao": "Forma\u00e7\u00e3o \u2192 Forma\u00e7\u00e3o acad\u00eamica/titula\u00e7\u00e3o (N\u00edvel: Especializa\u00e7\u00e3o)",
@@ -63,5 +63,5 @@ export const caminhos = {
   "vinculo-empregaticio": "Atua\u00e7\u00e3o \u2192 Atua\u00e7\u00e3o profissional \u2192 V\u00ednculo empregat\u00edcio",
   "professor-visitante": "Atua\u00e7\u00e3o \u2192 Atua\u00e7\u00e3o profissional \u2192 Professor/pesquisador visitante",
 
-  "premio-titulo": "Pr\u00eamios e t\u00edtulos (em Dados gerais / Outras informa\u00e7\u00f5es)"
+  "premio-titulo": "Dados gerais \u2192 Pr\u00eamios e t\u00edtulos"
 };

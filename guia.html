@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AA Lattes — Guia de itens do Lattes</title>
+<meta name="description" content="Catálogo de itens do Lattes: onde registrar cada tipo e quais campos preencher.">
+<link rel="canonical" href="https://lattes.extrac.app.br/guia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="AA Lattes — Guia de itens do Lattes">
+<meta property="og:description" content="Onde registrar cada item no Lattes e quais campos preencher.">
+<meta property="og:url" content="https://lattes.extrac.app.br/guia.html">
+<meta name="theme-color" content="#114b3a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band">
+  <div class="kicker">AA Lattes · Guia</div>
+  <h1>Onde registrar cada coisa no Lattes</h1>
+  <p class="sub">Catálogo dos itens do Lattes: caminho dos menus e campos de cada tipo. Busque pelo nome do item.</p>
+</header>
+<nav class="tabs">
+  <a class="tab" href="index.html">Colar DOI</a>
+  <a class="tab" href="painel.html">O que falta</a>
+  <a class="tab active" href="guia.html">Guia</a>
+</nav>
+<main class="content">
+  <section class="card">
+    <label class="lbl" for="busca">Buscar item (ex.: software, patente, banca, orientação, livro)</label>
+    <input id="busca" placeholder="Digite para filtrar..." autocomplete="off">
+  </section>
+  <div id="lista" class="lista"></div>
+  <p class="tiny">Guia de referência. O Lattes n\u00e3o tem API p\u00fablica; os caminhos podem variar conforme a vers\u00e3o.</p>
+</main>
+<script type="module" src="guia.js"></script>
+</body>
+</html>
