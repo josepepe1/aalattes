@@ -4,21 +4,21 @@ export const tecnica = [
     secao: "Produ\u00e7\u00e3o t\u00e9cnica",
     nome: "Software",
     fonte: "auto",
-    padroes: { natureza: "Software", finalidade: "Aplicativo web (PWA)", pais: "Brasil", idioma: "Portugu\u00eas" },
+    padroes: { natureza: "Software", pais: "Brasil", idioma: "Portugu\u00eas" },
     campos: [
-      { key: "nome", label: "Nome do software", tipo: "texto", obrigatorio: true },
-      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
       { key: "natureza", label: "Natureza", tipo: "texto" },
-      { key: "finalidade", label: "Finalidade / Tipo", tipo: "texto" },
       { key: "ano", label: "Ano", tipo: "ano" },
       { key: "pais", label: "Pa\u00eds", tipo: "texto" },
-      { key: "idioma", label: "Idioma", tipo: "texto" },
-      { key: "plataforma", label: "Plataforma / Ambiente", tipo: "texto" },
-      { key: "disponibilidade", label: "Disponibilidade", tipo: "texto" },
-      { key: "url", label: "URL", tipo: "texto" },
-      { key: "descricao", label: "Descri\u00e7\u00e3o", tipo: "area" }
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] },
+      { key: "meioDivulgacao", label: "Meio de divulga\u00e7\u00e3o", tipo: "texto" },
+      { key: "finalidade", label: "Finalidade", tipo: "area" },
+      { key: "instituicaoPromotora", label: "Institui\u00e7\u00e3o promotora", tipo: "texto" },
+      { key: "local", label: "Local", tipo: "texto" },
+      { key: "autores", label: "Autores", tipo: "texto" },
+      { key: "url", label: "URL", tipo: "texto" }
     ],
-    copiar: ["nome", "autores", "natureza", "finalidade", "ano", "pais", "idioma", "plataforma", "disponibilidade", "url", "descricao"]
+    copiar: ["titulo", "natureza", "ano", "pais", "idioma", "meioDivulgacao", "finalidade", "instituicaoPromotora", "local", "autores", "url"]
   },
   {
     id: "dataset",

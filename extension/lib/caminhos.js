@@ -6,7 +6,7 @@ export const caminhos = {
   "resumo-anais": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o bibliogr\u00e1fica \u2192 Resumos publicados em anais de congressos",
   "texto-jornal": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o bibliogr\u00e1fica \u2192 Textos em jornais de not\u00edcias/revistas",
 
-  "software": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o t\u00e9cnica \u2192 Softwares (Programa de computador)",
+  "software": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o t\u00e9cnica \u2192 Outra produ\u00e7\u00e3o t\u00e9cnica (Natureza: Software)",
   "dataset": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o t\u00e9cnica \u2192 Outra produ\u00e7\u00e3o t\u00e9cnica (Dataset)",
   "produto": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o t\u00e9cnica \u2192 Produtos",
   "processo": "Produ\u00e7\u00f5es \u2192 Produ\u00e7\u00e3o t\u00e9cnica \u2192 Processos ou t\u00e9cnicas",

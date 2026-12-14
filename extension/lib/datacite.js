@@ -34,5 +34,15 @@ export function mapDatacite(attrs) {
   if (general === "Dataset") {
     return { tipo: "dataset", valores: { ...base, titulo } };
   }
-  return { tipo: "software", valores: { ...base, nome: titulo } };
+  return {
+    tipo: "software",
+    valores: {
+      autores: base.autores,
+      ano: base.ano,
+      url: base.url,
+      titulo,
+      natureza: "Software",
+      finalidade: base.descricao
+    }
+  };
 }

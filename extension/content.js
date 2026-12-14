@@ -51,7 +51,9 @@
     entidade: ["entidade"],
     veiculo: ["jornal", "revista", "veiculo"],
     data: ["data"],
-    pagina: ["pagina"]
+    pagina: ["pagina"],
+    meioDivulgacao: ["meio de divulgacao", "divulgacao"],
+    instituicaoPromotora: ["instituicao promotora", "promotora"]
   };
 
   let panel = null;
