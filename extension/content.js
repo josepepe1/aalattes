@@ -107,7 +107,11 @@
     inicioMes: ["inicio (mes)", "inicio mes", "mes"],
     inicioAno: ["inicio (ano)", "inicio ano", "ano"],
     atualAnterior: ["atual", "anterior"],
-    outrasInformacoes: ["outras informacoes"]
+    outrasInformacoes: ["outras informacoes"],
+    objetivo: ["objetivo"],
+    area: ["area do conhecimento", "area"],
+    subarea: ["subarea"],
+    especialidade: ["especialidade"]
   };
 
   let panel = null;

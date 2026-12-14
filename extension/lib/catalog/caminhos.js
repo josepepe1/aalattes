@@ -62,6 +62,12 @@ export const caminhos = {
 
   "vinculo-empregaticio": "Atua\u00e7\u00e3o \u2192 Atua\u00e7\u00e3o profissional",
   "professor-visitante": "Atua\u00e7\u00e3o \u2192 Atua\u00e7\u00e3o profissional",
+  "linha-pesquisa": "Atua\u00e7\u00e3o \u2192 Linhas de pesquisa",
+  "membro-corpo-editorial": "Atua\u00e7\u00e3o \u2192 Membro de corpo editorial",
+  "membro-comite-assessoramento": "Atua\u00e7\u00e3o \u2192 Membro de comit\u00ea de assessoramento",
+  "revisor-periodico": "Atua\u00e7\u00e3o \u2192 Revisor de peri\u00f3dico",
+  "revisor-projeto": "Atua\u00e7\u00e3o \u2192 Revisor de projeto de ag\u00eancia de fomento",
+  "areas-atuacao": "Atua\u00e7\u00e3o \u2192 \u00c1reas de atua\u00e7\u00e3o",
 
   "premio-titulo": "Dados gerais \u2192 Pr\u00eamios e t\u00edtulos",
 
