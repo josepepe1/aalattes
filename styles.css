@@ -63,6 +63,9 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--verde3);border-c
 .item-url{font-size:11.5px;color:var(--tx2);margin-top:4px;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
 .caminho{background:#eef7f2;border-left:4px solid var(--verde2);border-radius:6px;padding:9px 12px;font-size:12.5px;color:var(--verde);margin:0 0 14px;line-height:1.4}
 .caminho b{color:var(--verde2)}
+.caminho-titulo{font-weight:700;color:var(--verde2);margin-bottom:2px}
+.caminho ol{margin:6px 0 0 18px;padding:0}
+.caminho li{margin:2px 0}
 .hint{font-size:12px;color:var(--tx2);margin:2px 0 4px;line-height:1.4}
 @media (max-width:520px){
   .field{grid-template-columns:1fr}

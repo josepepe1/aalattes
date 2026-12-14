@@ -54,7 +54,12 @@ function show(tipoId, valores, fonte) {
   els.fonte.textContent = fonte;
   const caminho = caminhos[tipoId];
   els.caminho.innerHTML = caminho
-    ? "<b>Onde registrar no Lattes:</b> " + caminho
+    ? '<div class="caminho-titulo">Como registrar no Lattes</div>' +
+      '<ol>' +
+      '<li>Abra no Lattes: <b>' + caminho + '</b></li>' +
+      '<li>Clique em <b>Incluir novo</b></li>' +
+      '<li>Cole os campos abaixo e clique em <b>Salvar</b></li>' +
+      '</ol>'
     : "";
   els.caminho.hidden = !caminho;
   els.resultado.hidden = false;

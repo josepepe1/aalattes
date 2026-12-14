@@ -76,7 +76,13 @@ async function generateFor(w, item, btn) {
     if (caminhos[tipo]) {
       const caminho = document.createElement("div");
       caminho.className = "caminho";
-      caminho.innerHTML = "<b>Onde registrar no Lattes:</b> " + caminhos[tipo];
+      caminho.innerHTML =
+        '<div class="caminho-titulo">Como registrar no Lattes</div>' +
+        '<ol>' +
+        '<li>Abra no Lattes: <b>' + caminhos[tipo] + '</b></li>' +
+        '<li>Clique em <b>Incluir novo</b></li>' +
+        '<li>Cole os campos abaixo e clique em <b>Salvar</b></li>' +
+        '</ol>';
       box.appendChild(caminho);
     }
 

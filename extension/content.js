@@ -225,6 +225,7 @@
       '<div style="padding:10px 12px;font-size:12px;color:#334">' +
       '<div style="color:#567;margin-bottom:8px">Sess\u00e3o do usu\u00e1rio \u00b7 sem senha</div>' +
       '<div id="aal-status">Nenhum campo recebido ainda.</div>' +
+      '<div id="aal-caminho" style="margin-top:6px;color:#114b3a;font-size:11px;line-height:1.35"></div>' +
       '<button id="aal-fill" style="margin-top:10px;width:100%;background:#1f8a63;color:#fff;border:0;border-radius:6px;padding:8px;font-weight:bold;cursor:pointer">Preencher tudo</button>' +
       '<div style="margin-top:8px;color:#788;font-size:11px">Preenche apenas campos vazios. Voc\u00ea revisa e salva.</div>' +
       "</div>";
@@ -256,9 +257,14 @@
     if (msg && msg.type === "AALATTES_FILL") {
       lastPayload = {
         valores: msg.valores || {},
-        copiar: msg.copiar || Object.keys(msg.valores || {})
+        copiar: msg.copiar || Object.keys(msg.valores || {}),
+        caminho: msg.caminho || ""
       };
       ensurePanel();
+      const ce = panel.querySelector("#aal-caminho");
+      if (ce) {
+        ce.textContent = lastPayload.caminho ? "Onde registrar: " + lastPayload.caminho : "";
+      }
       doFill();
       sendResponse({ ok: true });
     }

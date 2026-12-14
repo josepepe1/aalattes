@@ -110,6 +110,7 @@ function render() {
         div.className = "item";
         div.innerHTML =
           '<div class="item-title">' + escapeHtml(it.nome) + "</div>" +
+          '<div class="item-meta">Caminho: <b>' + escapeHtml(it.categoria) + " \u2192 " + escapeHtml(it.nome) + "</b></div>" +
           '<div class="item-url">' + escapeHtml(it.url) + "</div>";
         els.lista.appendChild(div);
       }
