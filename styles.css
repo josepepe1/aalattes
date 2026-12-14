@@ -74,6 +74,10 @@ textarea:focus,input:focus,select:focus{outline:2px solid var(--verde3);border-c
 .pix-key{font-size:12.5px;color:var(--tx2);margin:8px 0}
 .pix-qr{display:block;max-width:220px;width:100%;margin:0 auto 10px;border:1px solid var(--borda);border-radius:8px}
 .msg.ok{color:#1f7a45}
+.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.share-btn{display:inline-block;font-size:12.5px;font-weight:600;color:var(--verde);background:#e7f0ec;border:1px solid #a9c8ba;border-radius:20px;padding:6px 12px;text-decoration:none;cursor:pointer;font-family:inherit}
+.share-btn:hover{background:#d6e8df}
+.content a.share-btn{color:var(--verde)}
 .caminho{background:#eef7f2;border-left:4px solid var(--verde2);border-radius:6px;padding:9px 12px;font-size:12.5px;color:var(--verde);margin:0 0 14px;line-height:1.4}
 .caminho b{color:var(--verde2)}
 .caminho-titulo{font-weight:700;color:var(--verde2);margin-bottom:2px}
