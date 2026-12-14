@@ -2,6 +2,7 @@ import { extractDoi } from "./lib/crossref.js";
 import { lookupDoi } from "./lib/lookup.js";
 import { looksLikeBibtex, parseBibtex, mapBibtex } from "./lib/bibtex.js";
 import { getType } from "./lib/catalog.js";
+import { caminhos } from "./lib/caminhos.js";
 
 const els = {
   entrada: document.getElementById("entrada"),
@@ -10,6 +11,7 @@ const els = {
   resultado: document.getElementById("resultado"),
   tipoNome: document.getElementById("tipoNome"),
   fonte: document.getElementById("fonte"),
+  caminho: document.getElementById("caminho"),
   form: document.getElementById("form"),
   copiarTudo: document.getElementById("copiarTudo"),
   preencher: document.getElementById("preencher")
@@ -82,6 +84,11 @@ function show(tipoId, valores, fonte) {
   if (!tipo) throw new Error("Tipo n\u00e3o suportado no popup: " + tipoId);
   els.tipoNome.textContent = tipo.nome;
   els.fonte.textContent = fonte;
+  const caminho = caminhos[tipoId];
+  els.caminho.innerHTML = caminho
+    ? "<b>Onde registrar no Lattes:</b> " + caminho
+    : "";
+  els.caminho.hidden = !caminho;
   els.resultado.hidden = false;
   current.tipo = tipo;
   current.form = renderForm(tipo, valores || {});

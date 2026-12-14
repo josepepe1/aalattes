@@ -27,6 +27,8 @@ textarea:focus,input:focus{outline:2px solid var(--verde3);border-color:var(--ve
 .msg.error{color:var(--erro)}
 .reshead{display:flex;align-items:center;gap:8px;margin:12px 0 10px;flex-wrap:wrap}
 #tipoNome{font-weight:700;color:var(--verde)}
+.caminho{background:#eef7f2;border-left:3px solid var(--verde2);border-radius:6px;padding:7px 9px;font-size:11.5px;color:var(--verde);margin:0 0 10px;line-height:1.35}
+.caminho b{color:var(--verde2)}
 .chip{font-size:10.5px;background:#e7f0ec;color:var(--verde);border:1px solid #a9c8ba;border-radius:20px;padding:1px 8px}
 .form{display:grid;gap:8px;max-height:300px;overflow:auto}
 .field{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:end}

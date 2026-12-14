@@ -1,5 +1,6 @@
 import { register, get, all } from "./engine/schema.js";
 import { allTypes } from "./catalog/index.js";
+import { caminhos } from "./catalog/caminhos.js";
 import { renderForm, writeClipboard } from "./engine/form.js";
 import { buildCopyAll } from "./engine/render.js";
 import { extractDoi } from "./sources/crossref.js";
@@ -16,6 +17,7 @@ const els = {
   resultado: document.getElementById("resultado"),
   tipoNome: document.getElementById("tipoNome"),
   fonte: document.getElementById("fonte"),
+  caminho: document.getElementById("caminho"),
   form: document.getElementById("form"),
   copiarTudo: document.getElementById("copiarTudo"),
   limpar: document.getElementById("limpar")
@@ -50,6 +52,11 @@ function show(tipoId, valores, fonte) {
   if (!tipo) throw new Error("Tipo desconhecido: " + tipoId);
   els.tipoNome.textContent = tipo.nome;
   els.fonte.textContent = fonte;
+  const caminho = caminhos[tipoId];
+  els.caminho.innerHTML = caminho
+    ? "<b>Onde registrar no Lattes:</b> " + caminho
+    : "";
+  els.caminho.hidden = !caminho;
   els.resultado.hidden = false;
   current.tipo = tipo;
   current.form = renderForm(els.form, tipo, valores || {});

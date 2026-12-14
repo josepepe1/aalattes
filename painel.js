@@ -1,5 +1,6 @@
 import { register, get } from "./engine/schema.js";
 import { allTypes } from "./catalog/index.js";
+import { caminhos } from "./catalog/caminhos.js";
 import { renderForm, writeClipboard } from "./engine/form.js";
 import { buildCopyAll } from "./engine/render.js";
 import { lookupDoi } from "./sources/lookup.js";
@@ -71,6 +72,13 @@ async function generateFor(w, item, btn) {
     head.className = "gen-head";
     head.textContent = schema.nome + " \u00b7 " + fonte;
     box.appendChild(head);
+
+    if (caminhos[tipo]) {
+      const caminho = document.createElement("div");
+      caminho.className = "caminho";
+      caminho.innerHTML = "<b>Onde registrar no Lattes:</b> " + caminhos[tipo];
+      box.appendChild(caminho);
+    }
 
     const formEl = document.createElement("div");
     formEl.className = "form";
