@@ -24,6 +24,14 @@ function langLabel(code) {
   return LANG[c] || "";
 }
 
+function splitPages(page) {
+  const p = clean(page);
+  if (!p) return ["", ""];
+  const m = p.match(/^(.+?)\s*(?:--|\u2013|-)\s*(.+)$/);
+  if (m) return [m[1].trim(), m[2].trim()];
+  return [p, ""];
+}
+
 export function extractDoi(input) {
   const m = String(input).match(/10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/);
   if (!m) return null;
@@ -86,13 +94,21 @@ export function mapCrossref(msg) {
       }
     };
   }
+  const ev = msg.event || {};
+  const [pi, pf] = splitPages(msg.page);
   return {
     tipo,
     valores: {
       ...base,
-      evento: container,
-      local: "",
-      paginas: clean(msg.page)
+      natureza: "Completo",
+      tituloAnais: container,
+      evento: clean(ev.name) || container,
+      cidadeEvento: clean(ev.location),
+      paginaInicial: pi,
+      paginaFinal: pf,
+      isbnIssn: clean(firstOr(msg.ISBN) || firstOr(msg.ISSN)),
+      nomeEditora: clean(msg.publisher),
+      anoEvento: base.ano
     }
   };
 }

@@ -71,15 +71,24 @@ export const tecnica = [
     secao: "Produ\u00e7\u00e3o t\u00e9cnica",
     nome: "Trabalho t\u00e9cnico",
     fonte: "guiado",
+    padroes: { pais: "Brasil", idioma: "Portugu\u00eas" },
     campos: [
+      { key: "natureza", label: "Natureza", tipo: "select", opcoes: ["Parecer", "Elabora\u00e7\u00e3o de projeto", "Relat\u00f3rio t\u00e9cnico", "Servi\u00e7os na \u00e1rea da sa\u00fade", "Extens\u00e3o tecnol\u00f3gica", "Outra"] },
       { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
-      { key: "autores", label: "Autores", tipo: "texto" },
       { key: "ano", label: "Ano", tipo: "ano" },
-      { key: "instituicao", label: "Institui\u00e7\u00e3o", tipo: "texto" },
-      { key: "local", label: "Local", tipo: "texto" },
-      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" }
+      { key: "pais", label: "Pa\u00eds", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] },
+      { key: "meioDivulgacao", label: "Meio de divulga\u00e7\u00e3o", tipo: "texto" },
+      { key: "url", label: "Home page do trabalho (URL)", tipo: "texto" },
+      { key: "finalidade", label: "Finalidade", tipo: "area" },
+      { key: "duracao", label: "Dura\u00e7\u00e3o (meses)", tipo: "texto" },
+      { key: "numeroPaginas", label: "N\u00famero de p\u00e1ginas", tipo: "texto" },
+      { key: "disponibilidade", label: "Disponibilidade", tipo: "texto" },
+      { key: "cidade", label: "Cidade", tipo: "texto" },
+      { key: "instituicaoFinanciadora", label: "Institui\u00e7\u00e3o financiadora", tipo: "texto" },
+      { key: "autores", label: "Autores", tipo: "texto" }
     ],
-    copiar: ["titulo", "autores", "ano", "instituicao", "local", "paginas"]
+    copiar: ["natureza", "titulo", "ano", "pais", "idioma", "meioDivulgacao", "url", "finalidade", "duracao", "numeroPaginas", "disponibilidade", "cidade", "instituicaoFinanciadora", "autores"]
   },
   {
     id: "assessoria",

@@ -4,16 +4,22 @@ function orientacao(id, nome) {
     secao: "Orienta\u00e7\u00f5es e supervis\u00f5es",
     nome,
     fonte: "guiado",
+    padroes: { pais: "Brasil", idioma: "Portugu\u00eas" },
     campos: [
-      { key: "titulo", label: "T\u00edtulo do trabalho", tipo: "texto", obrigatorio: true },
-      { key: "orientado", label: "Orientado(a)", tipo: "texto" },
+      { key: "tipo", label: "Tipo", tipo: "texto" },
+      { key: "titulo", label: "T\u00edtulo do trabalho orientado", tipo: "texto", obrigatorio: true },
+      { key: "anoTermino", label: "Ano de t\u00e9rmino da orienta\u00e7\u00e3o", tipo: "ano" },
+      { key: "pais", label: "Pa\u00eds", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] },
+      { key: "url", label: "Home page do trabalho (URL)", tipo: "texto" },
+      { key: "tipoOrientacao", label: "Tipo de orienta\u00e7\u00e3o", tipo: "texto" },
+      { key: "orientado", label: "Nome do orientando", tipo: "texto" },
       { key: "instituicao", label: "Institui\u00e7\u00e3o", tipo: "texto" },
       { key: "curso", label: "Curso", tipo: "texto" },
-      { key: "ano", label: "Ano", tipo: "ano" },
-      { key: "situacao", label: "Situa\u00e7\u00e3o", tipo: "texto" },
-      { key: "financiador", label: "Financiador / Bolsa", tipo: "texto" }
+      { key: "bolsa", label: "Bolsa", tipo: "texto" },
+      { key: "agenciaFinanciadora", label: "Ag\u00eancia financiadora", tipo: "texto" }
     ],
-    copiar: ["titulo", "orientado", "instituicao", "curso", "ano", "situacao", "financiador"]
+    copiar: ["tipo", "titulo", "anoTermino", "pais", "idioma", "url", "tipoOrientacao", "orientado", "instituicao", "curso", "bolsa", "agenciaFinanciadora"]
   };
 }
 

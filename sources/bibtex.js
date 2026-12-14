@@ -4,6 +4,14 @@ export function looksLikeBibtex(text) {
   return /@\w+\s*\{/.test(text);
 }
 
+function splitPages(page) {
+  const p = String(page || "").replace(/\s+/g, " ").trim();
+  if (!p) return ["", ""];
+  const m = p.match(/^(.+?)\s*(?:--|\u2013|-)\s*(.+)$/);
+  if (m) return [m[1].trim(), m[2].trim()];
+  return [p, ""];
+}
+
 export function parseBibtex(text) {
   const at = text.indexOf("@");
   if (at === -1) return null;
@@ -88,9 +96,22 @@ export function mapBibtex(entry) {
     };
   }
   if (entry.type === "inproceedings" || entry.type === "conference") {
+    const [pi, pf] = splitPages(f.pages || "");
     return {
       tipo: "trabalho-anais",
-      valores: { ...base, evento: f.booktitle || "", paginas: f.pages || "" }
+      valores: {
+        ...base,
+        natureza: "Completo",
+        evento: f.eventtitle || f.booktitle || "",
+        tituloAnais: f.booktitle || "",
+        cidadeEvento: f.address || "",
+        paginaInicial: pi,
+        paginaFinal: pf,
+        isbnIssn: f.isbn || f.issn || "",
+        nomeEditora: f.publisher || "",
+        cidadeEditora: f.address || "",
+        url: f.url || ""
+      }
     };
   }
   return {
