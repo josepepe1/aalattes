@@ -70,7 +70,7 @@ els.gerar.addEventListener("click", async () => {
   try {
     if (!raw) {
       if (tipoManual) {
-        show(tipoManual, {}, "manual");
+        show(tipoManual, (get(tipoManual) || {}).padroes || {}, "manual");
         setMsg("Preencha os campos e copie.");
       } else {
         setMsg("Cole um DOI, um link ou um BibTeX, ou escolha o tipo.", "warn");
@@ -88,7 +88,7 @@ els.gerar.addEventListener("click", async () => {
     const doi = extractDoi(raw);
     if (!doi) {
       if (tipoManual) {
-        show(tipoManual, {}, "manual");
+        show(tipoManual, (get(tipoManual) || {}).padroes || {}, "manual");
         setMsg("Sem DOI reconhecido: preencha os campos e copie.");
       } else {
         setMsg("N\u00e3o encontrei um DOI. Cole o DOI/BibTeX ou escolha o tipo.", "warn");

@@ -63,16 +63,17 @@ const types = {
     campos: [
       { key: "nome", label: "Nome do software" },
       { key: "autores", label: "Autores" },
-      { key: "versao", label: "Vers\u00e3o" },
+      { key: "natureza", label: "Natureza" },
+      { key: "finalidade", label: "Finalidade / Tipo" },
       { key: "ano", label: "Ano" },
-      { key: "editora", label: "Editora / Institui\u00e7\u00e3o" },
-      { key: "plataforma", label: "Plataforma" },
+      { key: "pais", label: "Pa\u00eds" },
+      { key: "idioma", label: "Idioma" },
+      { key: "plataforma", label: "Plataforma / Ambiente" },
       { key: "disponibilidade", label: "Disponibilidade" },
       { key: "url", label: "URL" },
-      { key: "doi", label: "DOI" },
       { key: "descricao", label: "Descri\u00e7\u00e3o" }
     ],
-    copiar: ["nome", "autores", "versao", "ano", "editora", "plataforma", "disponibilidade", "url", "doi", "descricao"]
+    copiar: ["nome", "autores", "natureza", "finalidade", "ano", "pais", "idioma", "plataforma", "disponibilidade", "url", "descricao"]
   },
   dataset: {
     nome: "Dataset",

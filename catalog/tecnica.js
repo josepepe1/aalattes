@@ -4,19 +4,21 @@ export const tecnica = [
     secao: "Produ\u00e7\u00e3o t\u00e9cnica",
     nome: "Software",
     fonte: "auto",
+    padroes: { natureza: "Software", finalidade: "Aplicativo web (PWA)", pais: "Brasil", idioma: "Portugu\u00eas" },
     campos: [
       { key: "nome", label: "Nome do software", tipo: "texto", obrigatorio: true },
       { key: "autores", label: "Autores", tipo: "texto" },
-      { key: "versao", label: "Vers\u00e3o", tipo: "texto" },
+      { key: "natureza", label: "Natureza", tipo: "texto" },
+      { key: "finalidade", label: "Finalidade / Tipo", tipo: "texto" },
       { key: "ano", label: "Ano", tipo: "ano" },
-      { key: "editora", label: "Editora / Institui\u00e7\u00e3o", tipo: "texto" },
-      { key: "plataforma", label: "Plataforma", tipo: "texto" },
+      { key: "pais", label: "Pa\u00eds", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "texto" },
+      { key: "plataforma", label: "Plataforma / Ambiente", tipo: "texto" },
       { key: "disponibilidade", label: "Disponibilidade", tipo: "texto" },
       { key: "url", label: "URL", tipo: "texto" },
-      { key: "doi", label: "DOI", tipo: "texto" },
       { key: "descricao", label: "Descri\u00e7\u00e3o", tipo: "area" }
     ],
-    copiar: ["nome", "autores", "versao", "ano", "editora", "plataforma", "disponibilidade", "url", "doi", "descricao"]
+    copiar: ["nome", "autores", "natureza", "finalidade", "ano", "pais", "idioma", "plataforma", "disponibilidade", "url", "descricao"]
   },
   {
     id: "dataset",
