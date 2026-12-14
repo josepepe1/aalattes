@@ -1,11 +1,37 @@
 export const PIX_CONFIG = {
   preco: 10.0,
   trialLimit: 3,
+  trialDays: 7,
   apiBase: "https://lattes-api.extrac.app.br"
 };
 
 const KEY_USES = "aalattes_demo_uses";
 const KEY_UNLOCK = "aalattes_unlocked";
+const KEY_START = "aalattes_demo_start";
+
+function startTs() {
+  try { return parseInt(localStorage.getItem(KEY_START) || "0", 10) || 0; } catch (e) { return 0; }
+}
+
+function ensureStart() {
+  try {
+    if (!localStorage.getItem(KEY_START)) localStorage.setItem(KEY_START, String(Date.now()));
+  } catch (e) {}
+}
+
+function trialExpired() {
+  if (isUnlocked()) return false;
+  const s = startTs();
+  if (!s) return false;
+  return Date.now() - s > PIX_CONFIG.trialDays * 24 * 3600 * 1000;
+}
+
+function daysLeft() {
+  const s = startTs();
+  if (!s) return PIX_CONFIG.trialDays;
+  const ms = PIX_CONFIG.trialDays * 24 * 3600 * 1000 - (Date.now() - s);
+  return Math.max(0, Math.ceil(ms / (24 * 3600 * 1000)));
+}
 
 export function isUnlocked() {
   try { return localStorage.getItem(KEY_UNLOCK) === "1"; } catch (e) { return false; }
@@ -20,11 +46,12 @@ export function remaining() {
 }
 
 export function canGenerate() {
-  return isUnlocked() || remaining() > 0;
+  return isUnlocked() || (!trialExpired() && remaining() > 0);
 }
 
 export function consume() {
   if (isUnlocked()) return;
+  ensureStart();
   try { localStorage.setItem(KEY_USES, String(uses() + 1)); } catch (e) {}
   renderBar();
 }
@@ -47,12 +74,21 @@ export function renderBar() {
     return;
   }
   const r = remaining();
-  el.className = "demo-bar" + (r === 0 ? " warn" : "");
-  el.innerHTML =
-    "Demo gr\u00e1tis: <b>" + r + " de " + PIX_CONFIG.trialLimit + "</b> usos." +
-    (r === 0
-      ? ' <button id="demo-pay" class="link-btn" type="button">Pagar R$ ' + precoStr() + " via Pix</button>"
-      : "");
+  const expired = trialExpired();
+  const blocked = expired || r === 0;
+  el.className = "demo-bar" + (blocked ? " warn" : "");
+  if (blocked) {
+    const motivo = expired
+      ? "Demo expirado (prazo de " + PIX_CONFIG.trialDays + " dias)."
+      : "Demo gr\u00e1tis: <b>0 de " + PIX_CONFIG.trialLimit + "</b> usos.";
+    el.innerHTML =
+      motivo +
+      ' <button id="demo-pay" class="link-btn" type="button">Pagar R$ ' + precoStr() + " via Pix</button>";
+  } else {
+    el.innerHTML =
+      "Demo gr\u00e1tis: <b>" + r + " de " + PIX_CONFIG.trialLimit + "</b> usos \u00b7 expira em " +
+      daysLeft() + " dia(s).";
+  }
   const b = el.querySelector("#demo-pay");
   if (b) b.addEventListener("click", openPaywall);
 }
@@ -171,10 +207,13 @@ export function openPaywall() {
   const overlay = document.createElement("div");
   overlay.id = "paywall";
   overlay.className = "overlay";
+  const motivo = trialExpired()
+    ? "O prazo de teste de " + PIX_CONFIG.trialDays + " dias terminou."
+    : "Voc\u00ea usou os " + PIX_CONFIG.trialLimit + " usos gr\u00e1tis.";
   overlay.innerHTML =
     '<div class="modal">' +
-    "<h2>Demo conclu\u00eddo</h2>" +
-    "<p>Voc\u00ea usou os " + PIX_CONFIG.trialLimit + " usos gr\u00e1tis. Para continuar, pague <b>R$ " + precoStr() + "</b> via Pix (pagamento \u00fanico, sem mensalidade).</p>" +
+    "<h2>Demo encerrado</h2>" +
+    "<p>" + motivo + " Para continuar, pague <b>R$ " + precoStr() + "</b> via Pix (pagamento \u00fanico, sem mensalidade).</p>" +
     '<div id="pix-area"></div>' +
     '<button id="pix-close" class="btn ghost" type="button">Fechar</button>' +
     '<p class="tiny">Pagamento processado pelo provedor Ef\u00ed (Pix). O status \u00e9 confirmado no servidor; n\u00e3o armazenamos dados do pagador.</p>' +
