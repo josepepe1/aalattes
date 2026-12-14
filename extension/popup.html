@@ -14,6 +14,9 @@
 <main class="content">
   <label class="lbl" for="entrada">DOI, link ou BibTeX</label>
   <textarea id="entrada" rows="3" placeholder="10.1038/nature14539 ou @article{...}"></textarea>
+  <label class="lbl" for="tipo" style="margin-top:10px">Ou escolha o tipo de produ\u00e7\u00e3o</label>
+  <select id="tipo"><option value="">Detectar automaticamente</option></select>
+  <p class="hint">Sem DOI? Escolha um tipo (ex.: Software) e clique em Gerar campos.</p>
   <button id="gerar" class="btn" type="button">Gerar campos</button>
   <div id="msg" class="msg" role="status"></div>
 

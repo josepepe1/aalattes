@@ -1,11 +1,12 @@
 import { extractDoi } from "./lib/crossref.js";
 import { lookupDoi } from "./lib/lookup.js";
 import { looksLikeBibtex, parseBibtex, mapBibtex } from "./lib/bibtex.js";
-import { getType } from "./lib/catalog.js";
+import { getType, listTypes } from "./lib/catalog.js";
 import { caminhos } from "./lib/caminhos.js";
 
 const els = {
   entrada: document.getElementById("entrada"),
+  tipo: document.getElementById("tipo"),
   gerar: document.getElementById("gerar"),
   msg: document.getElementById("msg"),
   resultado: document.getElementById("resultado"),
@@ -18,6 +19,23 @@ const els = {
 };
 
 let current = { tipo: null, form: null };
+
+const grupos = new Map();
+for (const t of listTypes()) {
+  if (!grupos.has(t.secao)) grupos.set(t.secao, []);
+  grupos.get(t.secao).push(t);
+}
+for (const [secao, tipos] of grupos) {
+  const og = document.createElement("optgroup");
+  og.label = secao;
+  for (const t of tipos) {
+    const opt = document.createElement("option");
+    opt.value = t.id;
+    opt.textContent = t.nome;
+    og.appendChild(opt);
+  }
+  els.tipo.appendChild(og);
+}
 
 function setMsg(texto, kind) {
   els.msg.textContent = texto || "";
@@ -48,8 +66,26 @@ function renderForm(tipo, valores) {
     label.className = "flabel";
     label.textContent = campo.label;
 
-    const input = document.createElement("input");
-    input.type = "text";
+    let input;
+    if (campo.tipo === "select") {
+      input = document.createElement("select");
+      const vazio = document.createElement("option");
+      vazio.value = "";
+      vazio.textContent = "Selecione\u2026";
+      input.appendChild(vazio);
+      for (const op of campo.opcoes || []) {
+        const o = document.createElement("option");
+        o.value = op;
+        o.textContent = op;
+        input.appendChild(o);
+      }
+    } else if (campo.tipo === "area") {
+      input = document.createElement("textarea");
+      input.rows = 2;
+    } else {
+      input = document.createElement("input");
+      input.type = "text";
+    }
     input.value = valores[campo.key] || "";
     state[campo.key] = input;
 
@@ -105,12 +141,23 @@ function buildCopyAll(tipo, valores) {
     .join("\n");
 }
 
+function showManual(tipoId) {
+  const schema = getType(tipoId);
+  show(tipoId, (schema && schema.padroes) || {}, "manual");
+}
+
 els.gerar.addEventListener("click", async () => {
   setMsg("");
   const raw = els.entrada.value.trim();
+  const tipoManual = els.tipo.value;
   try {
     if (!raw) {
-      setMsg("Cole um DOI ou um BibTeX.", "warn");
+      if (tipoManual) {
+        showManual(tipoManual);
+        setMsg("Preencha os campos e a p\u00e1gina do Lattes.");
+      } else {
+        setMsg("Cole um DOI/BibTeX, ou escolha um tipo.", "warn");
+      }
       return;
     }
     if (looksLikeBibtex(raw)) {
@@ -123,7 +170,12 @@ els.gerar.addEventListener("click", async () => {
     }
     const doi = extractDoi(raw);
     if (!doi) {
-      setMsg("N\u00e3o encontrei um DOI. Confira o valor.", "warn");
+      if (tipoManual) {
+        showManual(tipoManual);
+        setMsg("Sem DOI reconhecido: preencha os campos.");
+      } else {
+        setMsg("N\u00e3o encontrei um DOI. Confira o valor.", "warn");
+      }
       return;
     }
     els.gerar.disabled = true;

@@ -15,9 +15,10 @@ body{margin:0;width:360px;font-family:"Segoe UI",system-ui,Arial,sans-serif;colo
 .band .sub{margin:4px 0 0;color:#d6efe4}
 .content{padding:14px 16px 18px}
 .lbl{display:block;font-weight:600;color:var(--verde);margin-bottom:5px}
-textarea,input{width:100%;font:inherit;color:var(--tx);border:1px solid var(--borda);border-radius:7px;padding:8px 10px;background:#fff}
+textarea,input,select{width:100%;font:inherit;color:var(--tx);border:1px solid var(--borda);border-radius:7px;padding:8px 10px;background:#fff}
 textarea{resize:vertical}
-textarea:focus,input:focus{outline:2px solid var(--verde3);border-color:var(--verde2)}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--verde3);border-color:var(--verde2)}
+.hint{font-size:11px;color:var(--tx2);margin:4px 0 0;line-height:1.35}
 .btn{display:inline-block;width:100%;border:0;border-radius:7px;background:var(--verde2);color:#fff;font-weight:700;padding:10px;cursor:pointer;margin-top:8px}
 .btn:hover{background:#1a7a56}
 .btn:disabled{opacity:.6;cursor:default}
