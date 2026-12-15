@@ -1,15 +1,14 @@
 export const premios = [
   {
     id: "premio-titulo",
-    secao: "Pr\u00eamios e t\u00edtulos",
-    nome: "Pr\u00eamio ou t\u00edtulo",
+    secao: "Prêmios e títulos",
+    nome: "Prêmio ou título",
     fonte: "guiado",
     campos: [
-      { key: "titulo", label: "Pr\u00eamio / T\u00edtulo", tipo: "texto", obrigatorio: true },
-      { key: "entidade", label: "Entidade", tipo: "texto" },
-      { key: "ano", label: "Ano", tipo: "ano" },
-      { key: "tipo", label: "Tipo", tipo: "texto" }
+      { key: "titulo", label: "Nome do prêmio ou título", tipo: "texto", obrigatorio: true },
+      { key: "entidade", label: "Entidade promotora", tipo: "texto" },
+      { key: "ano", label: "Ano da premiação ou do título", tipo: "ano" }
     ],
-    copiar: ["titulo", "entidade", "ano", "tipo"]
+    copiar: ["titulo", "entidade", "ano"]
   }
 ];

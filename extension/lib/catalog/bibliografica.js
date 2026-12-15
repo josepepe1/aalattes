@@ -90,15 +90,32 @@ export const bibliografica = [
     secao: "Produ\u00e7\u00e3o bibliogr\u00e1fica",
     nome: "Resumo em anais de evento",
     fonte: "guiado",
+    padroes: { natureza: "Resumo", paisPublicacao: "Brasil", idioma: "Portugu\u00eas" },
     campos: [
+      { key: "doi", label: "D.O.I", tipo: "texto" },
+      { key: "natureza", label: "Natureza", tipo: "select", opcoes: ["Completo", "Resumo", "Resumo Expandido"] },
       { key: "titulo", label: "T\u00edtulo", tipo: "texto", obrigatorio: true },
-      { key: "autores", label: "Autores", tipo: "texto" },
-      { key: "evento", label: "Evento / Anais", tipo: "texto" },
       { key: "ano", label: "Ano", tipo: "ano" },
-      { key: "local", label: "Local", tipo: "texto" },
-      { key: "paginas", label: "P\u00e1ginas", tipo: "texto" }
+      { key: "paisPublicacao", label: "Pa\u00eds de publica\u00e7\u00e3o", tipo: "texto" },
+      { key: "idioma", label: "Idioma", tipo: "select", opcoes: ["Portugu\u00eas", "Ingl\u00eas", "Espanhol", "Franc\u00eas", "Alem\u00e3o", "Italiano"] },
+      { key: "meioDivulgacao", label: "Meio de divulga\u00e7\u00e3o", tipo: "texto" },
+      { key: "url", label: "Home page do trabalho (URL)", tipo: "texto" },
+      { key: "classificacaoEvento", label: "Classifica\u00e7\u00e3o do evento", tipo: "select", opcoes: ["Internacional", "Nacional", "Regional", "Local"] },
+      { key: "evento", label: "Nome do evento", tipo: "texto" },
+      { key: "cidadeEvento", label: "Cidade do evento", tipo: "texto" },
+      { key: "anoEvento", label: "Ano do evento", tipo: "ano" },
+      { key: "tituloAnais", label: "T\u00edtulo dos anais do evento", tipo: "texto" },
+      { key: "volume", label: "Volume", tipo: "texto" },
+      { key: "fasciculo", label: "Fasc\u00edculo", tipo: "texto" },
+      { key: "serie", label: "S\u00e9rie", tipo: "texto" },
+      { key: "paginaInicial", label: "P\u00e1gina inicial", tipo: "texto" },
+      { key: "paginaFinal", label: "P\u00e1gina final", tipo: "texto" },
+      { key: "isbnIssn", label: "ISBN/ISSN", tipo: "texto" },
+      { key: "nomeEditora", label: "Nome da editora", tipo: "texto" },
+      { key: "cidadeEditora", label: "Cidade da editora", tipo: "texto" },
+      { key: "autores", label: "Autores", tipo: "texto" }
     ],
-    copiar: ["titulo", "autores", "evento", "ano", "local", "paginas"]
+    copiar: ["doi", "natureza", "titulo", "ano", "paisPublicacao", "idioma", "meioDivulgacao", "url", "classificacaoEvento", "evento", "cidadeEvento", "anoEvento", "tituloAnais", "volume", "fasciculo", "serie", "paginaInicial", "paginaFinal", "isbnIssn", "nomeEditora", "cidadeEditora", "autores"]
   },
   {
     id: "texto-jornal",
