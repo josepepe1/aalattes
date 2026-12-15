@@ -111,7 +111,9 @@
     objetivo: ["objetivo"],
     area: ["area do conhecimento", "area"],
     subarea: ["subarea"],
-    especialidade: ["especialidade"]
+    especialidade: ["especialidade"],
+    agenciaFomento: ["agencia de fomento", "agencia"],
+    comite: ["comite"]
   };
 
   let panel = null;

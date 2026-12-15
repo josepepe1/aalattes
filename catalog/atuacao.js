@@ -21,21 +21,23 @@ function makeAtuacao(id, nome) {
   };
 }
 
-function makeRevisor(id, nome, comEvento) {
-  const campos = [
-    { key: "veiculo", label: "Periódico / Revista", tipo: "texto", obrigatorio: true },
-    { key: "issn", label: "ISSN", tipo: "texto" },
-    { key: "editora", label: "Editora", tipo: "texto" },
-    { key: "cidade", label: "Cidade", tipo: "texto" },
-    { key: "pais", label: "País", tipo: "texto" },
-    { key: "inicio", label: "Início", tipo: "texto" },
-    { key: "fim", label: "Fim", tipo: "texto" },
-    { key: "funcao", label: "Função", tipo: "texto" }
-  ];
-  if (comEvento) {
-    campos.splice(1, 0, { key: "instituicao", label: "Instituição / Comitê", tipo: "texto" });
-  }
-  return { id, secao: "Atuação", nome, fonte: "guiado", campos, copiar: campos.map((c) => c.key) };
+const PERIODO = [
+  { key: "inicioMes", label: "Início (mês)", tipo: "texto" },
+  { key: "inicioAno", label: "Início (ano)", tipo: "ano" },
+  { key: "atualAnterior", label: "Situação do período", tipo: "select", opcoes: ["Atual (não finalizado)", "Anterior (finalizado)"] },
+  { key: "outrasInformacoes", label: "Outras informações", tipo: "area" }
+];
+
+function makePeriodo(id, nome, head) {
+  const campos = [...head, ...PERIODO];
+  return {
+    id,
+    secao: "Atuação",
+    nome,
+    fonte: "guiado",
+    campos,
+    copiar: campos.map((c) => c.key)
+  };
 }
 
 export const atuacao = [
@@ -55,20 +57,27 @@ export const atuacao = [
     ],
     copiar: ["titulo", "objetivo", "instituicao", "ano", "participantes"]
   },
-  makeRevisor("membro-corpo-editorial", "Membro de corpo editorial", false),
-  makeRevisor("membro-comite-assessoramento", "Membro de comitê de assessoramento", true),
-  makeRevisor("revisor-periodico", "Revisor de periódico", false),
-  makeRevisor("revisor-projeto", "Revisor de projeto de agência de fomento", true),
+  makePeriodo("membro-corpo-editorial", "Membro de corpo editorial", [
+    { key: "periodico", label: "Periódico", tipo: "texto", obrigatorio: true }
+  ]),
+  makePeriodo("membro-comite-assessoramento", "Membro de comitê de assessoramento", [
+    { key: "agenciaFomento", label: "Agência de fomento", tipo: "texto", obrigatorio: true },
+    { key: "comite", label: "Comitê", tipo: "texto" }
+  ]),
+  makePeriodo("revisor-periodico", "Revisor de periódico", [
+    { key: "periodico", label: "Periódico", tipo: "texto", obrigatorio: true }
+  ]),
+  makePeriodo("revisor-projeto", "Revisor de projeto de agência de fomento", [
+    { key: "agenciaFomento", label: "Agência de fomento", tipo: "texto", obrigatorio: true }
+  ]),
   {
     id: "areas-atuacao",
     secao: "Atuação",
     nome: "Áreas de atuação",
     fonte: "guiado",
     campos: [
-      { key: "area", label: "Área do conhecimento", tipo: "texto", obrigatorio: true },
-      { key: "subarea", label: "Subárea", tipo: "texto" },
-      { key: "especialidade", label: "Especialidade", tipo: "texto" }
+      { key: "area", label: "Área do conhecimento", tipo: "texto", obrigatorio: true }
     ],
-    copiar: ["area", "subarea", "especialidade"]
+    copiar: ["area"]
   }
 ];
