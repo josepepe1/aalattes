@@ -139,7 +139,7 @@ const shareCopy = document.getElementById("share-copy");
 if (shareCopy) {
   shareCopy.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText("https://lattes.extrac.app.br");
+      await navigator.clipboard.writeText("https://lattes.extrac.app.br/?src=copia");
     } catch (e) {}
     shareCopy.textContent = "Link copiado!";
     setTimeout(() => { shareCopy.textContent = "Copiar link"; }, 1500);
